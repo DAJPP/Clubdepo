@@ -1,0 +1,135 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "segoe ui", Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+  background-color: #f0f2f5;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+}
+.menu {
+  list-style: none;
+  padding: 0;
+  margin-top: 0;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 25px;
+  background: none;
+}
+.menu li a {
+  text-decoration: none;
+  color: #273c75;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+.menu li {
+  display: inline;
+}
+.menu li a:hover {
+  background: #ef8354; /*cambio de color*/
+}
+
+header {
+  background: #273c75;
+  color: white;
+  padding: 20px;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 20px;
+  border-radius: 10px;
+}
+
+.titulo {
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+main {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+#btnPlus {
+  background: white;
+  color: black;
+  border: 2px solid black;
+  width: 50px;
+  height: 50px;
+}
+input,
+select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+input:focus,
+select:focus {
+  border-color: #273c75;
+}
+button {
+  background: #02c926;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+button:hover {
+  background: #3ee899;
+}
+button[type="reset"] {
+  background: #f55115;
+}
+button[type="reset"]:hover {
+  background: #f86935;
+}
+.result {
+  margin-top: 20px;
+  padding: 15px;
+  background: #dff9fb;
+  border: 1px solid #c7ecee;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  color: #22a6b3;
+}
+@media (max-width: 600px) {
+  body {
+    padding: 15px;
+  }
+  main {
+    padding: 15px;
+  }
+}
+
+a {
+  color: inherit; /* hereda el color del texto del padre */
+  text-decoration: none; /* quita el subrayado */
+}
+
+a:hover {
+  color: inherit; /* evita cambio de color al pasar el mouse */
+  text-decoration: none; /* sigue sin subrayado */
+}
