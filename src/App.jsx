@@ -9,6 +9,7 @@ import Home from "./components/Home";
 import Inscripcion from "./components/inscripcion";
 
 import "./App.css";
+import Usuarios from "./components/Usuarios";
 
 const auth = getAuth(appFirebase);
 
@@ -34,6 +35,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home correoUsuario={usuario.email} />} />
           <Route path="/inscripcion" element={<Inscripcion />} />
+          <Route path="/usuarios" element={<Usuarios />} />
         </Routes>
       ) : (
         <Login />

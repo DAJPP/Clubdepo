@@ -56,6 +56,28 @@ const Inscripcion = () => {
     <div className="container py-5">
       <h1 className="headercolor">Inscripción</h1>
 
+      <div className="header-bottom">
+        <div className="menu-right">
+          <ul>
+            <li>
+              <a href="/">Home</a>
+            </li>
+            <li>
+              <a href="#">Socios</a>
+            </li>
+            <li>
+              <a href="#">Entrada</a>
+            </li>
+            <li>
+              <a href="#">Reservas</a>
+            </li>
+            <li>
+              <a href="#">Cobro</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
       <div className="card shadow-lg p-4 mx-auto" style={{ maxWidth: "500px" }}>
         <h3 className="text-center mb-4 text-primary">Inscripción de Socio</h3>
 
@@ -67,6 +89,7 @@ const Inscripcion = () => {
               name="nombre"
               className="form-control"
               value={formData.nombre}
+              a
               onChange={handleChange}
               placeholder="Ej: Juan Pérez"
               required

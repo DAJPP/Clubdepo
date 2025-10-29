@@ -1,0 +1,47 @@
+.headercolor {
+  color: white;
+  background-color: #273c75;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.header-bottom {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.5rem 2rem;
+  background-color: #374151;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.menu-right ul {
+  display: flex;
+  flex-direction: row;
+  gap: 25px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-right li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.2s ease-in-out;
+}
+
+.menu-right li a:hover {
+  color: #00a8ff;
+}
+
+/* Contenido del cuerpo */
+.contenido-usuarios {
+  padding: 2rem;
+  text-align: center;
+}
+
+.texto-bienvenida {
+  color: #333;
+  font-size: 18px;
+}

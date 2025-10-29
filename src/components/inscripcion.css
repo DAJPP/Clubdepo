@@ -1,7 +1,75 @@
 .headercolor {
-  color: #273c75;
-  background-color: blue;
+  color: white;
+  background-color: #273c75;
   padding: 20px;
   color: white;
   border-radius: 10px;
+  text-align: center;
+}
+
+.header {
+  width: 100%;
+  background-color: #1f2937; /* gris oscuro */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.header-top {
+  width: 100%;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.header-bottom {
+  display: flex;
+  justify-content: flex-end; /* alinea las opciones a la derecha */
+  padding: 0.5rem 2rem;
+  background-color: #374151; /* tono diferente para separar visualmente */
+}
+
+.menu-right li {
+  display: flex; /* ✅ esto los pone en línea */
+  flex-direction: row; /* asegura la dirección horizontal */
+  gap: 25px; /* espacio entre ellos */
+  list-style: none; /* quita los puntos de lista */
+  margin: 0;
+  padding: 0;
+}
+
+.menu-right li:hover {
+  color: #05080c; /* azul al pasar el mouse */
+}
+.header-bottom {
+  width: 100%;
+  background-color: #1f2937; /* oscuro elegante */
+  display: flex;
+  justify-content: flex-end; /* todo a la derecha */
+  padding: 10px 30px;
+}
+
+.menu-right ul {
+  display: flex; /* ✅ esto los pone en línea */
+  flex-direction: row; /* asegura la dirección horizontal */
+  gap: 25px; /* espacio entre ellos */
+  list-style: none; /* quita los puntos de lista */
+  margin: 0;
+  padding: 0;
+}
+
+.menu-right li {
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.menu-right li:hover {
+  color: #273c75; /* color al pasar el mouse */
 }
