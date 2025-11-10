@@ -25,11 +25,10 @@ const Home = ({ correoUsuario }) => {
           <li onClick={() => navigate("/inscripcion")}>
             Inscripción de Socios
           </li>
-          <li>
-            <a href="./reservas.html">Reservas</a>
-          </li>
 
           <li onClick={() => navigate("/Usuarios")}>Usuarios Registrados</li>
+          <li onClick={() => navigate("/RegistroCobros")}>Cobros</li>
+          <li onClick={() => navigate("/Reservas")}>Reservas</li>
 
           <li onClick={() => navigate("/configuracion")}>Configuración</li>
           <li onClick={handleLogout} className="logout">

@@ -53,55 +53,69 @@ const Inscripcion = () => {
   };
 
   return (
-    <div className="container py-5">
-      <h1 className="headercolor">Inscripción</h1>
+    <div className="inscripcion-container py-5">
+      <h1 className="inscripcion-headercolor">Inscripción</h1>
 
-      <div className="header-bottom">
-        <div className="menu-right">
+      <div className="inscripcion-header-bottom">
+        <div className="inscripcion-menu-right">
           <ul>
             <li>
-              <a href="/">Home</a>
+              <a className="inscripcion-link" href="/">
+                Home
+              </a>
             </li>
             <li>
-              <a href="#">Socios</a>
+              <a className="inscripcion-link" href="#">
+                Socios
+              </a>
             </li>
             <li>
-              <a href="#">Entrada</a>
+              <a className="inscripcion-link" href="#">
+                Entrada
+              </a>
             </li>
             <li>
-              <a href="#">Reservas</a>
+              <a className="inscripcion-link" href="#">
+                Reservas
+              </a>
             </li>
             <li>
-              <a href="#">Cobro</a>
+              <a className="inscripcion-link" href="#">
+                Cobro
+              </a>
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="card shadow-lg p-4 mx-auto" style={{ maxWidth: "500px" }}>
-        <h3 className="text-center mb-4 text-primary">Inscripción de Socio</h3>
+      <div
+        className="inscripcion-card shadow-lg p-4 mx-auto"
+        style={{ maxWidth: "500px" }}
+      >
+        <h3 className="inscripcion-title text-center mb-4 text-primary">
+          Inscripción de Socio
+        </h3>
 
-        <form onSubmit={handleSubmit}>
-          <div className="mb-3">
-            <label className="form-label">Nombre completo</label>
+        <form onSubmit={handleSubmit} className="inscripcion-form">
+          <div className="inscripcion-group mb-3">
+            <label className="inscripcion-label">Nombre completo</label>
             <input
               type="text"
               name="nombre"
-              className="form-control"
+              className="inscripcion-input"
               value={formData.nombre}
-              a
               onChange={handleChange}
               placeholder="Ej: Juan Pérez"
               required
             />
           </div>
 
-          <div className="mb-3">
-            <label className="form-label">Cédula</label>
+          <div className="inscripcion-group mb-3">
+            <label className="inscripcion-label">Cédula</label>
             <input
               type="text"
               name="cedula"
-              className="form-control"
+              className="inscripcion-input"
               value={formData.cedula}
               onChange={handleChange}
               placeholder="Ej: 001-1234567-8"
@@ -109,12 +123,12 @@ const Inscripcion = () => {
             />
           </div>
 
-          <div className="mb-3">
-            <label className="form-label">Teléfono</label>
+          <div className="inscripcion-group mb-3">
+            <label className="inscripcion-label">Teléfono</label>
             <input
               type="tel"
               name="telefono"
-              className="form-control"
+              className="inscripcion-input"
               value={formData.telefono}
               onChange={handleChange}
               placeholder="Ej: 809-555-1234"
@@ -122,12 +136,11 @@ const Inscripcion = () => {
             />
           </div>
 
-          {/* Select de género */}
-          <div className="mb-3">
-            <label className="form-label">Género</label>
+          <div className="inscripcion-group mb-3">
+            <label className="inscripcion-label">Género</label>
             <select
               name="genero"
-              className="form-control"
+              className="inscripcion-select"
               value={formData.genero}
               onChange={handleChange}
               required
@@ -140,12 +153,12 @@ const Inscripcion = () => {
             </select>
           </div>
 
-          <div className="mb-3">
-            <label className="form-label">Correo electrónico</label>
+          <div className="inscripcion-group mb-3">
+            <label className="inscripcion-label">Correo electrónico</label>
             <input
               type="email"
               name="correo"
-              className="form-control"
+              className="inscripcion-input"
               value={formData.correo}
               onChange={handleChange}
               placeholder="Ej: usuario@correo.com"
@@ -153,24 +166,24 @@ const Inscripcion = () => {
             />
           </div>
 
-          <div className="mb-3">
-            <label className="form-label">Fecha de nacimiento</label>
+          <div className="inscripcion-group mb-3">
+            <label className="inscripcion-label">Fecha de nacimiento</label>
             <input
               type="date"
               name="Age"
-              className="form-control"
+              className="inscripcion-input"
               value={formData.Age}
               onChange={handleChange}
               required
             />
           </div>
 
-          <div className="mb-3">
-            <label className="form-label">Contacto de emergencia</label>
+          <div className="inscripcion-group mb-3">
+            <label className="inscripcion-label">Contacto de emergencia</label>
             <input
               type="tel"
               name="telefonoEmergency"
-              className="form-control"
+              className="inscripcion-input"
               value={formData.telefonoEmergency}
               onChange={handleChange}
               placeholder="Ej: 809-555-1234"
@@ -178,11 +191,11 @@ const Inscripcion = () => {
             />
           </div>
 
-          <div className="mb-3">
-            <label className="form-label">Parentesco</label>
+          <div className="inscripcion-group mb-3">
+            <label className="inscripcion-label">Parentesco</label>
             <select
               name="EParentezco"
-              className="form-control"
+              className="inscripcion-select"
               value={formData.EParentezco}
               onChange={handleChange}
               required
@@ -195,7 +208,7 @@ const Inscripcion = () => {
             </select>
           </div>
 
-          <button type="submit" className="btn btn-primary w-100">
+          <button type="submit" className="inscripcion-btn">
             Guardar
           </button>
         </form>

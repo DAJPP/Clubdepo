@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Usuarios.css";
+import appFirebase from "../Credenciales";
 
 const Usuarios = () => {
   return (

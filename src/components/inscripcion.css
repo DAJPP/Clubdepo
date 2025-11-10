@@ -1,13 +1,14 @@
-.headercolor {
+/* Encabezado */
+.inscripcion-headercolor {
   color: white;
   background-color: #273c75;
   padding: 20px;
-  color: white;
   border-radius: 10px;
   text-align: center;
 }
 
-.header {
+/* Header completo */
+.inscripcion-header {
   width: 100%;
   background-color: #1f2937; /* gris oscuro */
   color: white;
@@ -16,60 +17,105 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
-.header-top {
+.inscripcion-header-top {
   width: 100%;
   padding: 1rem 2rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.logo {
-  font-size: 1.5rem;
-  font-weight: bold;
-}
-
-.header-bottom {
+.inscripcion-header-bottom {
   display: flex;
   justify-content: flex-end; /* alinea las opciones a la derecha */
-  padding: 0.5rem 2rem;
-  background-color: #374151; /* tono diferente para separar visualmente */
-}
-
-.menu-right li {
-  display: flex; /* ✅ esto los pone en línea */
-  flex-direction: row; /* asegura la dirección horizontal */
-  gap: 25px; /* espacio entre ellos */
-  list-style: none; /* quita los puntos de lista */
-  margin: 0;
-  padding: 0;
-}
-
-.menu-right li:hover {
-  color: #05080c; /* azul al pasar el mouse */
-}
-.header-bottom {
-  width: 100%;
-  background-color: #1f2937; /* oscuro elegante */
-  display: flex;
-  justify-content: flex-end; /* todo a la derecha */
   padding: 10px 30px;
+  background-color: #1f2937; /* oscuro elegante */
 }
 
-.menu-right ul {
-  display: flex; /* ✅ esto los pone en línea */
-  flex-direction: row; /* asegura la dirección horizontal */
-  gap: 25px; /* espacio entre ellos */
+.inscripcion-menu-right ul {
+  display: flex; /* pone las opciones en línea */
+  flex-direction: row;
+  gap: 25px;
   list-style: none; /* quita los puntos de lista */
   margin: 0;
   padding: 0;
 }
 
-.menu-right li {
+.inscripcion-menu-right li {
   color: white;
   cursor: pointer;
   font-weight: 500;
   transition: 0.3s;
 }
 
-.menu-right li:hover {
+.inscripcion-menu-right li:hover {
   color: #273c75; /* color al pasar el mouse */
+}
+
+/* Links dentro del header */
+.inscripcion-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Card de inscripción */
+.inscripcion-card {
+  background-color: white;
+  border-radius: 10px;
+}
+
+/* Título dentro de la card */
+.inscripcion-title {
+  font-weight: 600;
+}
+
+/* Formulario */
+.inscripcion-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Grupos de label + input/select */
+.inscripcion-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Labels */
+.inscripcion-label {
+  font-weight: 500;
+  color: #333;
+}
+
+/* Inputs */
+.inscripcion-input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+/* Selects */
+.inscripcion-select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  background-color: white;
+}
+
+/* Botón */
+.inscripcion-btn {
+  padding: 10px;
+  background-color: #273c75;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.inscripcion-btn:hover {
+  background-color: #1f2937;
 }

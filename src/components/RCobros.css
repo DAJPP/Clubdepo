@@ -1,0 +1,165 @@
+/* === Contenedor principal (aislado) === */
+.rc-container {
+  width: 90%;
+  max-width: 800px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin: 40px auto; /* centrado verticalmente */
+}
+
+.rc-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* === Header === */
+.rc-container .rc-header {
+  background-color: #273c75;
+  color: #fff;
+  padding: 25px 20px;
+  text-align: center;
+  border-bottom: 3px solid #192a56;
+}
+
+.rc-container .rc-title {
+  font-size: 2rem;
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* === Main === */
+.rc-container .rc-main {
+  padding: 30px 25px;
+  display: flex;
+  justify-content: center;
+}
+
+/* === Formulario === */
+.rc-container .rc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* === Campos === */
+.rc-container .rc-field {
+  display: flex;
+  flex-direction: column;
+}
+
+/* === Labels === */
+.rc-container .rc-label {
+  font-weight: 600;
+  color: #273c75;
+  margin-bottom: 6px;
+}
+
+/* === Inputs === */
+.rc-container .rc-input {
+  padding: 12px 15px;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+}
+
+.rc-container .rc-input:focus {
+  border-color: #273c75;
+  outline: none;
+  box-shadow: 0 0 6px rgba(39, 60, 117, 0.25);
+  background-color: #fff;
+}
+
+.rc-container .rc-input-readonly {
+  background-color: #f5f5f5;
+  color: #666;
+  cursor: not-allowed;
+}
+
+/* === Selects === */
+.rc-container .rc-select {
+  padding: 12px 15px;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+}
+
+.rc-container .rc-select:focus {
+  border-color: #273c75;
+  outline: none;
+  box-shadow: 0 0 6px rgba(39, 60, 117, 0.25);
+  background-color: #fff;
+}
+
+/* === Botones === */
+.rc-container .rc-botones {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.rc-container .rc-btn {
+  padding: 14px 22px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+  min-width: 140px;
+  border: none;
+}
+
+.rc-container .rc-btn:focus-visible {
+  outline: 2px solid #192a56;
+  outline-offset: 2px;
+}
+
+.rc-container .rc-btn-submit {
+  background-color: #273c75;
+  color: #fff;
+}
+
+.rc-container .rc-btn-submit:hover {
+  background-color: #192a56;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.rc-container .rc-btn-reset {
+  background-color: #e84118;
+  color: #fff;
+}
+
+.rc-container .rc-btn-reset:hover {
+  background-color: #c23616;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* === Responsive === */
+@media (max-width: 600px) {
+  .rc-container .rc-main {
+    padding: 20px 15px;
+  }
+
+  .rc-container .rc-botones {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .rc-container .rc-btn {
+    width: 100%;
+  }
+}
