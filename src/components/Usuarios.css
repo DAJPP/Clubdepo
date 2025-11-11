@@ -1,21 +1,38 @@
-.headercolor {
+/* ====== RESETEO GLOBAL ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f5f6fa;
+  font-family: Arial, sans-serif;
+}
+
+/* ====== HEADER AZUL ====== */
+.usuarios-headercolor {
+  width: 100%;
   color: white;
   background-color: #273c75;
   padding: 20px;
-  border-radius: 10px;
   text-align: center;
   font-weight: bold;
+  border-radius: 0;
 }
 
-.header-bottom {
+/* ====== MENÚ OSCURO ====== */
+.usuarios-header-bottom {
+  width: 100%;
   display: flex;
-  justify-content: flex-end;
-  padding: 0.5rem 2rem;
-  background-color: #374151;
+  justify-content: center;
+  background-color: #1f2937;
+  padding: 0.8rem 0;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
-.menu-right ul {
+/* ====== MENÚ CENTRADO ====== */
+.usuarios-menu-right ul {
   display: flex;
   flex-direction: row;
   gap: 25px;
@@ -24,24 +41,25 @@
   padding: 0;
 }
 
-.menu-right li a {
+/* ====== LINKS ====== */
+.usuarios-menu-right li a {
   text-decoration: none;
   color: white;
   font-weight: 500;
   transition: color 0.2s ease-in-out;
 }
 
-.menu-right li a:hover {
+.usuarios-menu-right li a:hover {
   color: #00a8ff;
 }
 
-/* Contenido del cuerpo */
-.contenido-usuarios {
+/* ====== CONTENIDO PRINCIPAL ====== */
+.usuarios-contenido {
   padding: 2rem;
   text-align: center;
 }
 
-.texto-bienvenida {
+.usuarios-texto {
   color: #333;
   font-size: 18px;
 }

@@ -1,87 +1,99 @@
-/* Encabezado */
+/* ====== RESETEO GLOBAL ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #f5f6fa;
+}
+
+/* ====== HEADER COMPLETO ====== */
 .inscripcion-headercolor {
-  color: white;
+  width: 100%;
   background-color: #273c75;
-  padding: 20px;
-  border-radius: 10px;
-  text-align: center;
-}
-
-/* Header completo */
-.inscripcion-header {
-  width: 100%;
-  background-color: #1f2937; /* gris oscuro */
   color: white;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  padding: 20px 0;
+  text-align: center;
+  border-radius: 0;
+  margin: 0;
+  border: none;
 }
 
-.inscripcion-header-top {
-  width: 100%;
-  padding: 1rem 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
+/* Menú unido al header (sin espacio entre ambos) */
 .inscripcion-header-bottom {
+  width: 100%;
   display: flex;
-  justify-content: flex-end; /* alinea las opciones a la derecha */
-  padding: 10px 30px;
-  background-color: #1f2937; /* oscuro elegante */
+  justify-content: center;
+  align-items: center;
+  background-color: #1f2937; /* mismo color del header */
+  padding: 12px 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  border-top: none;
 }
 
+/* Menú centrado */
 .inscripcion-menu-right ul {
-  display: flex; /* pone las opciones en línea */
+  display: flex;
   flex-direction: row;
-  gap: 25px;
-  list-style: none; /* quita los puntos de lista */
+  gap: 40px;
+  list-style: none;
   margin: 0;
   padding: 0;
 }
 
+/* Opciones del menú */
 .inscripcion-menu-right li {
   color: white;
-  cursor: pointer;
   font-weight: 500;
-  transition: 0.3s;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 .inscripcion-menu-right li:hover {
-  color: #273c75; /* color al pasar el mouse */
+  color: #f1f1f1;
+  transform: translateY(-2px);
 }
 
-/* Links dentro del header */
+/* Links del menú */
 .inscripcion-link {
   text-decoration: none;
   color: inherit;
 }
 
-/* Card de inscripción */
+/* ====== CARD DE INSCRIPCIÓN ====== */
 .inscripcion-card {
   background-color: white;
   border-radius: 10px;
+  margin: 40px auto;
+  max-width: 500px;
+  padding: 20px;
 }
 
-/* Título dentro de la card */
+/* ====== TÍTULO ====== */
 .inscripcion-title {
   font-weight: 600;
+  text-align: center;
+  margin-bottom: 20px;
 }
 
-/* Formulario */
+/* ====== FORMULARIO ====== */
 .inscripcion-form {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
-/* Grupos de label + input/select */
+/* Grupo label + input/select */
 .inscripcion-group {
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
 
-/* Labels */
+/* Label */
 .inscripcion-label {
   font-weight: 500;
   color: #333;
@@ -95,7 +107,7 @@
   font-size: 1rem;
 }
 
-/* Selects */
+/* Select */
 .inscripcion-select {
   padding: 10px;
   border: 1px solid #ccc;

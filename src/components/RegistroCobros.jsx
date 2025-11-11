@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import "./RCobros.css";
 
 const RegistroCobros = () => {
@@ -26,12 +27,6 @@ const RegistroCobros = () => {
     return diferencia > 0 ? diferencia : 0;
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    alert("Cobro registrado correctamente ✅");
-    console.log("Datos registrados:", formData);
-  };
-
   const handleFechaChange = (e) => {
     const nuevaFecha = e.target.value;
     const dias = calcularDiasSinPagar(nuevaFecha);
@@ -40,6 +35,12 @@ const RegistroCobros = () => {
       fecha: nuevaFecha,
       diasSinPagar: dias,
     }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert("Cobro registrado correctamente ✅");
+    console.log("Datos registrados:", formData);
   };
 
   const handleReset = () => {
@@ -55,12 +56,35 @@ const RegistroCobros = () => {
   };
 
   return (
-    <div className="rc-container">
-      <header className="rc-header">
-        <h1 className="rc-title">Registro de Cobros</h1>
-      </header>
+    <div>
+      {/* HEADER PRINCIPAL */}
+      <h1 className="headercolor">Registro de Cobros</h1>
 
-      <main className="rc-main">
+      {/* MENÚ NAVEGACIÓN */}
+      <div className="header-bottom">
+        <div className="menu-right">
+          <ul>
+            <li>
+              <Link to="/">Home</Link>
+            </li>
+            <li>
+              <Link to="/socios">Socios</Link>
+            </li>
+            <li>
+              <Link to="/entrada">Entrada</Link>
+            </li>
+            <li>
+              <Link to="/reservas">Reservas</Link>
+            </li>
+            <li>
+              <Link to="/usuarios">Usuarios</Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* FORMULARIO */}
+      <div className="rc-container">
         <form className="rc-form" onSubmit={handleSubmit} onReset={handleReset}>
           <div className="rc-field">
             <label htmlFor="socio" className="rc-label">
@@ -70,7 +94,7 @@ const RegistroCobros = () => {
               type="text"
               id="socio"
               name="socio"
-              className="rc-input rc-input-text"
+              className="rc-input"
               value={formData.socio}
               onChange={handleChange}
               required
@@ -86,7 +110,7 @@ const RegistroCobros = () => {
               id="monto"
               name="monto"
               min="0"
-              className="rc-input rc-input-number"
+              className="rc-input"
               value={formData.monto}
               onChange={handleChange}
               required
@@ -101,7 +125,7 @@ const RegistroCobros = () => {
               type="date"
               id="fecha"
               name="fecha"
-              className="rc-input rc-input-date"
+              className="rc-input"
               value={formData.fecha}
               onChange={handleFechaChange}
               required
@@ -115,7 +139,7 @@ const RegistroCobros = () => {
             <select
               id="descripcion"
               name="descripcion"
-              className="rc-select rc-select-descripcion"
+              className="rc-select"
               value={formData.descripcion}
               onChange={handleChange}
               required
@@ -133,25 +157,25 @@ const RegistroCobros = () => {
             <select
               id="metodo"
               name="metodo"
-              className="rc-select rc-select-metodo"
+              className="rc-select"
               value={formData.metodo}
               onChange={handleChange}
               required
             >
               <option value="">Seleccione un método</option>
               <option value="efectivo">Efectivo</option>
-              <option value="tarjeta">Tarjeta de Crédito/Débito</option>
+              <option value="tarjeta">Tarjeta</option>
             </select>
           </div>
 
           <div className="rc-field">
             <label htmlFor="estado" className="rc-label">
-              Estado de Cobro:
+              Estado:
             </label>
             <select
               id="estado"
               name="estado"
-              className="rc-select rc-select-estado"
+              className="rc-select"
               value={formData.estado}
               onChange={handleChange}
               required
@@ -187,7 +211,7 @@ const RegistroCobros = () => {
             </button>
           </div>
         </form>
-      </main>
+      </div>
     </div>
   );
 };

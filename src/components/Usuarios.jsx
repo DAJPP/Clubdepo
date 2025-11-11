@@ -1,17 +1,16 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Usuarios.css";
-import appFirebase from "../Credenciales";
 
 const Usuarios = () => {
   return (
-    <div>
-      {/* Título principal */}
-      <h1 className="headercolor">Lista de Usuarios</h1>
+    <div className="usuarios-container">
+      {/* Encabezado */}
+      <h1 className="usuarios-headercolor">Lista de Usuarios</h1>
 
       {/* Menú de navegación */}
-      <div className="header-bottom">
-        <div className="menu-right">
+      <div className="usuarios-header-bottom">
+        <div className="usuarios-menu-right">
           <ul>
             <li>
               <Link to="/">Home</Link>
@@ -20,7 +19,7 @@ const Usuarios = () => {
               <Link to="/socios">Socios</Link>
             </li>
             <li>
-              <Link to="/entrada">Entrada</Link>
+              <Link to="/reservas">Reservas</Link>
             </li>
             <li>
               <Link to="/reservas">Reservas</Link>
@@ -33,8 +32,8 @@ const Usuarios = () => {
       </div>
 
       {/* Contenido principal */}
-      <div className="contenido-usuarios">
-        <p className="texto-bienvenida">
+      <div className="usuarios-contenido">
+        <p className="usuarios-texto">
           Aquí se mostrará la lista de usuarios registrados en el sistema.
         </p>
       </div>

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "./reservas.css";
 
 function Reservas() {
-  const navigate = useNavigate(); // <-- Arreglado aquí
+  const navigate = useNavigate();
   const [mostrarFacilidades, setMostrarFacilidades] = useState(false);
   const [mostrarUtensilios, setMostrarUtensilios] = useState(false);
   const [utensilios, setUtensilios] = useState([
@@ -30,9 +30,8 @@ function Reservas() {
     );
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    // Aquí puedes manejar la lógica de guardar la reserva
     const datosReserva = {
       socio: e.target.socio.value,
       facilidad: mostrarFacilidades ? e.target.facilidad.value : "",
@@ -48,88 +47,68 @@ function Reservas() {
   };
 
   return (
-    <div className="reserva-container">
-      <header className="reserva-header">
-        <h1 className="titulo reserva-title">Reservas</h1>
-      </header>
+    <div>
+      {/* Header principal */}
+      <h1 className="headercolor">Reservas</h1>
 
-      <div className="reserva-header-bottom">
+      {/* Mini menú debajo del header */}
+      <div className="header-bottom">
         <div className="menu-right">
-          <ul className="reserva-menu-list">
-            <li className="reserva-menu-item" onClick={() => navigate("/")}>
-              Home
+          <ul>
+            <li>
+              <span onClick={() => navigate("/")}>Home</span>
             </li>
-            <li
-              className="reserva-menu-item"
-              onClick={() => navigate("/cobros")}
-            >
-              Cobros
+            <li>
+              <span onClick={() => navigate("/socios")}>Socios</span>
             </li>
-            <li
-              className="reserva-menu-item"
-              onClick={() => navigate("/reservas")}
-            >
-              Reservas
+            <li>
+              <span onClick={() => navigate("/cobro")}>Cobros</span>
             </li>
-            <li
-              className="reserva-menu-item"
-              onClick={() => navigate("/historial")}
-            >
-              Socios agregados
+            <li>
+              <span onClick={() => navigate("/reservas")}>Reservas</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <main className="reserva-main">
-        <form
-          id="formReservas"
-          className="reserva-form"
-          onSubmit={handleSubmit}
-        >
-          <label htmlFor="socio" className="reserva-label">
-            ID Socio:
-          </label>
-          <input
-            type="text"
-            id="socio"
-            name="socio"
-            required
-            className="reserva-input"
-          />
+      {/* Formulario principal */}
+      <div className="rc-container">
+        <form onSubmit={handleSubmit}>
+          <div className="rc-field">
+            <label className="rc-label">ID Socio:</label>
+            <input
+              type="text"
+              id="socio"
+              name="socio"
+              required
+              className="rc-input"
+            />
+          </div>
 
-          <p className="reserva-question">¿Qué desea reservar?</p>
+          <p className="rc-label">¿Qué desea reservar?</p>
 
-          <label className="reserva-label-checkbox">
+          <label className="rc-label">
             <input
               type="checkbox"
               checked={mostrarFacilidades}
               onChange={() => setMostrarFacilidades(!mostrarFacilidades)}
-              className="reserva-input-checkbox"
             />{" "}
-            Facilidad
+            Facilidades
           </label>
 
-          <label className="reserva-label-checkbox">
+          <label className="rc-label">
             <input
               type="checkbox"
               checked={mostrarUtensilios}
               onChange={() => setMostrarUtensilios(!mostrarUtensilios)}
-              className="reserva-input-checkbox"
             />{" "}
             Utensilios
           </label>
 
           {mostrarFacilidades && (
-            <div id="bloqueFacilidades" className="reserva-block">
-              <label htmlFor="facilidad" className="reserva-label">
-                Tipo de facilidades:
-              </label>
-              <select
-                id="facilidad"
-                name="facilidad"
-                className="reserva-select"
-              >
+            <div className="rc-field">
+              <label className="rc-label">Tipo de facilidad:</label>
+              <select id="facilidad" name="facilidad" className="rc-select">
                 <option value="">Seleccione una facilidad</option>
                 <option value="basquet">Básquet</option>
                 <option value="futbol">Fútbol</option>
@@ -143,17 +122,16 @@ function Reservas() {
           )}
 
           {mostrarUtensilios && (
-            <div id="bloqueUtensilios" className="reserva-block">
+            <div className="rc-field">
               {utensilios.map((u) => (
-                <div key={u.id} className="reserva-utensilio-item">
-                  <label className="reserva-label">Seleccione utensilio:</label>
+                <div key={u.id} className="rc-utensilio">
+                  <label className="rc-label">Seleccione utensilio:</label>
                   <select
-                    name="utensilios"
                     value={u.value}
                     onChange={(e) =>
                       handleUtensilioChange(u.id, e.target.value, u.cantidad)
                     }
-                    className="reserva-select"
+                    className="rc-select"
                   >
                     <option value="">Seleccione un utensilio</option>
                     <option value="chalecosFlotadores">
@@ -161,18 +139,11 @@ function Reservas() {
                     </option>
                     <option value="kitCumpleanos">Kit de cumpleaños</option>
                     <option value="pelotasBasquet">Pelotas de básquet</option>
-                    <option value="chalecosBasquet">Chalecos de básquet</option>
                     <option value="pelotasFutbol">Pelotas de fútbol</option>
-                    <option value="chalecosFutbol">Chalecos de fútbol</option>
-                    <option value="conosFutbol">Conos de fútbol</option>
                     <option value="pelotasTenis">Pelotas de tenis</option>
-                    <option value="raquetasTenis">Raquetas de tenis</option>
-                    <option value="pelotasBeisbol">Pelotas de béisbol</option>
-                    <option value="batesBeisbol">Bates de béisbol</option>
-                    <option value="guantesBeisbol">Guantes de béisbol</option>
                   </select>
 
-                  <label className="reserva-label">Cantidad:</label>
+                  <label className="rc-label">Cantidad:</label>
                   <input
                     type="number"
                     min="1"
@@ -185,13 +156,13 @@ function Reservas() {
                         parseInt(e.target.value)
                       )
                     }
-                    className="reserva-input-number"
+                    className="rc-input"
                   />
 
                   {u.id !== 1 && (
                     <button
                       type="button"
-                      className="reserva-btn-remove"
+                      className="rc-btn rc-btn-remove"
                       onClick={() => eliminarUtensilio(u.id)}
                     >
                       Eliminar
@@ -200,59 +171,60 @@ function Reservas() {
                 </div>
               ))}
               <button
-                id="btnPlus"
                 type="button"
+                className="rc-btn rc-btn-add"
                 onClick={agregarUtensilio}
-                className="reserva-btn-add"
               >
                 +
               </button>
             </div>
           )}
 
-          <label htmlFor="fecha" className="reserva-label">
-            Fecha:
-          </label>
-          <input
-            type="date"
-            id="fecha"
-            name="fecha"
-            required
-            className="reserva-input"
-          />
+          <div className="rc-field">
+            <label className="rc-label">Fecha:</label>
+            <input
+              type="date"
+              id="fecha"
+              name="fecha"
+              required
+              className="rc-input"
+            />
+          </div>
 
-          <label htmlFor="hora" className="reserva-label">
-            Hora de inicio:
-          </label>
-          <select id="hora" name="hora" className="reserva-select">
-            {["08", "09", "10", "11", "12", "13", "14", "15", "16", "17"].map(
-              (h) => (
-                <option key={h} value={`${h}:00`}>
-                  {h}:00
+          <div className="rc-field">
+            <label className="rc-label">Hora de inicio:</label>
+            <select id="hora" name="hora" className="rc-select">
+              {["08", "09", "10", "11", "12", "13", "14", "15", "16", "17"].map(
+                (h) => (
+                  <option key={h} value={`${h}:00`}>
+                    {h}:00
+                  </option>
+                )
+              )}
+            </select>
+          </div>
+
+          <div className="rc-field">
+            <label className="rc-label">Duración (en horas, máx. 5):</label>
+            <select id="duracion" name="duracion" className="rc-select">
+              {[1, 2, 3, 4, 5].map((d) => (
+                <option key={d} value={d}>
+                  {d}
                 </option>
-              )
-            )}
-          </select>
+              ))}
+            </select>
+          </div>
 
-          <label htmlFor="duracion" className="reserva-label">
-            Duración (en horas, máx. 5):
-          </label>
-          <select id="duracion" name="duracion" className="reserva-select">
-            {[1, 2, 3, 4, 5].map((d) => (
-              <option key={d} value={d}>
-                {d}
-              </option>
-            ))}
-          </select>
-
-          <button type="submit" className="reserva-btn-save">
-            Guardar
-          </button>
-          <button type="reset" className="reserva-btn-reset">
-            Borrar
-          </button>
+          <div className="rc-botones">
+            <button type="submit" className="rc-btn rc-btn-submit">
+              Guardar
+            </button>
+            <button type="reset" className="rc-btn rc-btn-reset">
+              Borrar
+            </button>
+          </div>
         </form>
-      </main>
+      </div>
     </div>
   );
 }

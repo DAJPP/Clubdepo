@@ -1,13 +1,51 @@
-/* === Contenedor principal (aislado) === */
+/* ====== HEADER ====== */
+.headercolor {
+  color: white;
+  background-color: #273c75;
+  padding: 20px;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 0;
+}
+
+.header-bottom {
+  display: flex;
+  justify-content: center;
+  background-color: #1f2937;
+  padding: 0.8rem 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.menu-right ul {
+  display: flex;
+  flex-direction: row;
+  gap: 25px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-right li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.2s ease-in-out;
+}
+
+.menu-right li a:hover {
+  color: #00a8ff;
+}
+
+/* ====== CONTENEDOR DEL FORMULARIO ====== */
 .rc-container {
   width: 90%;
   max-width: 800px;
   background: #ffffff;
   border-radius: 12px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
+  margin: 40px auto;
+  padding: 30px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  margin: 40px auto; /* centrado verticalmente */
 }
 
 .rc-container:hover {
@@ -15,53 +53,21 @@
   box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
 }
 
-/* === Header === */
-.rc-container .rc-header {
-  background-color: #273c75;
-  color: #fff;
-  padding: 25px 20px;
-  text-align: center;
-  border-bottom: 3px solid #192a56;
-}
-
-.rc-container .rc-title {
-  font-size: 2rem;
-  letter-spacing: 1px;
-  font-weight: 700;
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
-}
-
-/* === Main === */
-.rc-container .rc-main {
-  padding: 30px 25px;
-  display: flex;
-  justify-content: center;
-}
-
-/* === Formulario === */
-.rc-container .rc-form {
+/* ====== CAMPOS ====== */
+.rc-field {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  width: 100%;
-  max-width: 600px;
+  margin-bottom: 18px;
 }
 
-/* === Campos === */
-.rc-container .rc-field {
-  display: flex;
-  flex-direction: column;
-}
-
-/* === Labels === */
-.rc-container .rc-label {
+.rc-label {
   font-weight: 600;
   color: #273c75;
   margin-bottom: 6px;
 }
 
-/* === Inputs === */
-.rc-container .rc-input {
+.rc-input,
+.rc-select {
   padding: 12px 15px;
   border: 1.5px solid #ccc;
   border-radius: 8px;
@@ -70,38 +76,22 @@
   background-color: #fafafa;
 }
 
-.rc-container .rc-input:focus {
+.rc-input:focus,
+.rc-select:focus {
   border-color: #273c75;
   outline: none;
   box-shadow: 0 0 6px rgba(39, 60, 117, 0.25);
   background-color: #fff;
 }
 
-.rc-container .rc-input-readonly {
+.rc-input-readonly {
   background-color: #f5f5f5;
   color: #666;
   cursor: not-allowed;
 }
 
-/* === Selects === */
-.rc-container .rc-select {
-  padding: 12px 15px;
-  border: 1.5px solid #ccc;
-  border-radius: 8px;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-  background-color: #fafafa;
-}
-
-.rc-container .rc-select:focus {
-  border-color: #273c75;
-  outline: none;
-  box-shadow: 0 0 6px rgba(39, 60, 117, 0.25);
-  background-color: #fff;
-}
-
-/* === Botones === */
-.rc-container .rc-botones {
+/* ====== BOTONES ====== */
+.rc-botones {
   display: flex;
   justify-content: center;
   gap: 15px;
@@ -109,57 +99,50 @@
   flex-wrap: wrap;
 }
 
-.rc-container .rc-btn {
+.rc-btn {
   padding: 14px 22px;
   border-radius: 10px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: all 0.2s ease;
   min-width: 140px;
   border: none;
 }
 
-.rc-container .rc-btn:focus-visible {
-  outline: 2px solid #192a56;
-  outline-offset: 2px;
-}
-
-.rc-container .rc-btn-submit {
+.rc-btn-submit {
   background-color: #273c75;
   color: #fff;
 }
 
-.rc-container .rc-btn-submit:hover {
+.rc-btn-submit:hover {
   background-color: #192a56;
   transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.rc-container .rc-btn-reset {
+.rc-btn-reset {
   background-color: #e84118;
   color: #fff;
 }
 
-.rc-container .rc-btn-reset:hover {
+.rc-btn-reset:hover {
   background-color: #c23616;
   transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-/* === Responsive === */
+/* ====== RESPONSIVE ====== */
 @media (max-width: 600px) {
-  .rc-container .rc-main {
-    padding: 20px 15px;
+  .rc-container {
+    width: 95%;
+    padding: 20px;
   }
 
-  .rc-container .rc-botones {
+  .rc-botones {
     flex-direction: column;
     gap: 12px;
   }
 
-  .rc-container .rc-btn {
+  .rc-btn {
     width: 100%;
   }
 }

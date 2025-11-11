@@ -1,42 +1,24 @@
-/* === Contenedor raíz === */
-.reserva-container {
-  background-color: #f0f2f5;
-  color: #333;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 30px;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-}
-
-/* === Header === */
-.reserva-header {
-  background: #273c75;
+/* ===== HEADER ===== */
+.headercolor {
+  width: 100%;
+  background-color: #273c75;
   color: white;
   padding: 20px;
-  width: 100%;
   text-align: center;
-  margin-bottom: 20px;
-  border-radius: 12px;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  font-weight: bold;
+  margin: 0;
+  border-radius: 0;
 }
 
-.reserva-title {
-  font-size: 1.6rem;
-  letter-spacing: 1px;
-}
-
-/* === Header bottom / menú === */
-.reserva-header-bottom {
-  width: 100%;
-  background-color: #1f2937;
+.header-bottom {
   display: flex;
-  justify-content: flex-end;
-  padding: 10px 30px;
-  border-radius: 0 0 12px 12px;
+  justify-content: center;
+  background-color: #1f2937;
+  padding: 0.8rem 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
-.reserva-menu-right ul.reserva-menu-list {
+.menu-right ul {
   display: flex;
   flex-direction: row;
   gap: 25px;
@@ -45,197 +27,117 @@
   padding: 0;
 }
 
-.reserva-menu-item {
+.menu-right li span {
   color: white;
   cursor: pointer;
   font-weight: 500;
-  transition: color 0.3s, transform 0.2s;
+  transition: color 0.2s ease-in-out;
 }
 
-.reserva-menu-item:hover {
-  color: #273c75;
-  transform: scale(1.1);
+.menu-right li span:hover {
+  color: #00a8ff;
 }
 
-/* === Main / formulario === */
-.reserva-main {
+/* ===== CONTENEDOR FORM ===== */
+.rc-container {
+  width: 90%;
+  max-width: 800px;
   background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  margin: 40px auto;
   padding: 30px;
-  border-radius: 16px;
-  box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.08),
-    -10px -10px 20px rgba(255, 255, 255, 0.8);
-  width: 100%;
-  max-width: 700px;
+}
+
+/* ===== CAMPOS ===== */
+.rc-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.rc-label {
+  font-weight: 600;
+  color: #273c75;
+  margin-bottom: 6px;
+}
+
+.rc-input,
+.rc-select {
+  padding: 12px 15px;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+}
+
+.rc-input:focus,
+.rc-select:focus {
+  border-color: #273c75;
+  outline: none;
+  box-shadow: 0 0 6px rgba(39, 60, 117, 0.25);
+  background-color: #fff;
+}
+
+/* ===== BOTONES ===== */
+.rc-botones {
   display: flex;
   justify-content: center;
-}
-
-/* === Formulario === */
-.reserva-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  width: 100%;
-}
-
-/* === Campos === */
-.reserva-field {
-  display: flex;
-  flex-direction: column;
-}
-
-.reserva-label {
-  font-weight: 600;
-  margin-bottom: 8px;
-  color: #273c75;
-}
-
-/* Inputs y selects estilo neumorphism */
-.reserva-input,
-.reserva-input-number,
-.reserva-select {
-  padding: 12px;
-  border-radius: 12px;
-  border: none;
-  font-size: 1rem;
-  outline: none;
-  background: #f0f2f5;
-  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1),
-    -5px -5px 10px rgba(255, 255, 255, 0.7);
-  transition: all 0.3s ease;
-}
-
-.reserva-input:focus,
-.reserva-input-number:focus,
-.reserva-select:focus {
-  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.15),
-    inset -3px -3px 6px rgba(255, 255, 255, 0.6);
-}
-
-/* === Checkbox === */
-.reserva-checkbox {
-  display: flex;
   gap: 15px;
+  margin-top: 25px;
   flex-wrap: wrap;
 }
 
-.reserva-label-checkbox {
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.reserva-input-checkbox {
-  margin-right: 5px;
-}
-
-/* === Bloques condicionales === */
-.reserva-block {
-  margin-top: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.reserva-utensilio-item {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-/* === Botones === */
-.reserva-btn-save,
-.reserva-btn-reset,
-.reserva-btn-add,
-.reserva-btn-remove {
-  border: none;
-  border-radius: 12px;
-  padding: 12px 20px;
+.rc-btn {
+  padding: 14px 22px;
+  border-radius: 10px;
   font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1),
-    -5px -5px 10px rgba(255, 255, 255, 0.7);
+  min-width: 140px;
+  border: none;
+  transition: 0.2s;
 }
 
-/* Guardar */
-.reserva-btn-save {
-  background: #273c75;
-  color: white;
-  width: 150px;
-  align-self: center;
+.rc-btn-submit {
+  background-color: #273c75;
+  color: #fff;
 }
 
-.reserva-btn-save:hover {
-  background: #192a56;
+.rc-btn-submit:hover {
+  background-color: #192a56;
   transform: scale(1.05);
 }
 
-/* Borrar */
-.reserva-btn-reset {
-  background: #f55115;
-  color: white;
-  width: 150px;
-  align-self: center;
+.rc-btn-reset {
+  background-color: #e84118;
+  color: #fff;
 }
 
-.reserva-btn-reset:hover {
-  background: #f86935;
+.rc-btn-reset:hover {
+  background-color: #c23616;
   transform: scale(1.05);
 }
 
-/* Agregar utensilio */
-.reserva-btn-add {
-  background: #ffffff;
-  color: black;
-  border: 2px solid #ccc;
-  width: 50px;
-  height: 50px;
-  align-self: flex-start;
-}
-
-.reserva-btn-add:hover {
-  background: #f0f0f0;
-  transform: scale(1.05);
-}
-
-/* Eliminar utensilio */
-.reserva-btn-remove {
-  background: #e84118;
-  color: white;
-  width: fit-content;
-  padding: 8px 12px;
-  align-self: flex-start;
-}
-
-.reserva-btn-remove:hover {
-  background: #c23616;
-  transform: scale(1.05);
-}
-
-/* === Preguntas y párrafos === */
-.reserva-question {
-  font-weight: bold;
-  margin: 12px 0;
-  color: #273c75;
-}
-
-/* === Responsive === */
+/* ===== RESPONSIVE ===== */
 @media (max-width: 600px) {
-  .reserva-container {
-    padding: 15px;
+  .rc-container {
+    width: 95%;
+    padding: 20px;
   }
 
-  .reserva-main {
-    padding: 15px;
+  .menu-right ul {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
-  .reserva-form {
-    width: 100%;
+  .rc-botones {
+    flex-direction: column;
+    gap: 12px;
   }
 
-  .reserva-btn-save,
-  .reserva-btn-reset {
+  .rc-btn {
     width: 100%;
   }
 }

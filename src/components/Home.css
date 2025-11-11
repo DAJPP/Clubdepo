@@ -1,52 +1,65 @@
 /* --- Estructura general --- */
 .home-container {
   display: flex;
+  flex-direction: column;
   height: 100vh;
   overflow: hidden;
   background-color: #f0f2f5;
   position: relative;
 }
 
-/* --- Sidebar (menú lateral) --- */
-.sidebar {
-  position: fixed;
-  left: -250px;
-  top: 0;
-  width: 250px;
-  height: 100%;
-  background-color: #24292e;
+/* --- Header azul marino --- */
+.headercolor {
+  background-color: #273c75; /* azul marino oscuro */
   color: white;
-  padding: 20px;
-  transition: all 0.3s ease;
-  z-index: 10;
-}
-
-.sidebar.open {
-  left: 0;
-}
-
-.sidebar-title {
   text-align: center;
-  font-size: 1.4rem;
-  margin-bottom: 20px;
-  border-bottom: 1px solid #444;
-  padding-bottom: 10px;
+  padding: 20px 10px;
+  border-bottom: 3px solid #0366d6;
 }
 
-.sidebar ul {
+.headercolor h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.welcome {
+  font-size: 1rem;
+  margin-top: 8px;
+}
+
+.welcome span {
+  color: #7dc1ff;
+  font-weight: bold;
+}
+
+/* --- Mini menú horizontal debajo del header --- */
+.mini-menu {
+  background-color: #1f2937; /* tono azul marino intermedio */
+  padding: 10px 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.mini-menu ul {
+  display: flex;
+  justify-content: center;
   list-style: none;
+  gap: 25px;
+  margin: 0;
   padding: 0;
 }
 
-.sidebar ul li {
-  padding: 12px 10px;
+.mini-menu ul li {
+  color: white;
   cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s, color 0.3s;
+  padding: 6px 12px;
   border-radius: 5px;
-  transition: background 0.2s;
 }
 
-.sidebar ul li:hover {
+.mini-menu ul li:hover {
   background-color: #0366d6;
+  color: #fff;
 }
 
 .logout {
@@ -54,22 +67,9 @@
   font-weight: bold;
 }
 
-/* --- Botón del menú (3 rayas) --- */
-.menu-btn {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  font-size: 1.8rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #556a80;
-  z-index: 20;
-  transition: transform 0.2s ease;
-}
-
-.menu-btn:hover {
-  transform: scale(1.1);
+.logout:hover {
+  background-color: #ff6b6b;
+  color: white;
 }
 
 /* --- Contenido principal --- */
@@ -78,24 +78,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-direction: column;
   position: relative;
   text-align: center;
   width: 100%;
-}
-
-.welcome-text h2 {
-  font-size: 2rem;
-  color: #24292e;
-}
-
-.welcome-text span {
-  color: #0366d6;
-}
-
-.welcome-text p {
-  color: #666;
-  margin-top: 8px;
 }
 
 /* --- Marca de agua (logo) --- */
@@ -119,11 +104,11 @@
 }
 
 a {
-  color: inherit; /* hereda el color del texto del padre */
-  text-decoration: none; /* quita el subrayado */
+  color: inherit;
+  text-decoration: none;
 }
 
 a:hover {
-  color: inherit; /* evita cambio de color al pasar el mouse */
-  text-decoration: none; /* sigue sin subrayado */
+  color: inherit;
+  text-decoration: none;
 }
